@@ -157,15 +157,19 @@ async function callAIWithCascade(systemPrompt, userMessage, geminiApiKey, openAi
     let lastError = null;
 
     // =========================================================================
-    // TẦNG 1: THỬ CHATGPT (CÓ CIRCUIT BREAKER BẢO VỆ)
+    // =========================================================================
+    // TẦNG 1: THỬ CHATGPT (CẬP NHẬT MÔ HÌNH MỚI NHẤT & CÓ CIRCUIT BREAKER)
     // =========================================================================
     const now = Date.now();
     const isCircuitOpen = openaiCircuit.isOpen && now < openaiCircuit.openUntil;
 
     if (openAiApiKey && !isCircuitOpen) {
         const openAiModels = [
-            { name: 'gpt-4o', label: 'OpenAI ChatGPT (GPT-4o Flagship)' },
-            { name: 'o3-mini', label: 'OpenAI ChatGPT (o3-mini Reasoning)' },
+            { name: 'chatgpt-4o-latest', label: 'OpenAI ChatGPT (chatgpt-4o-latest Dynamic)' },
+            { name: 'gpt-4.5-preview', label: 'OpenAI ChatGPT (GPT-4.5 Flagship)' },
+            { name: 'gpt-4o', label: 'OpenAI ChatGPT (GPT-4o Omnimodal Flagship)' },
+            { name: 'o3-mini', label: 'OpenAI ChatGPT (o3-mini High Reasoning)' },
+            { name: 'o1', label: 'OpenAI ChatGPT (o1 Deep Reasoning)' },
             { name: 'gpt-4o-mini', label: 'OpenAI ChatGPT (GPT-4o Mini)' }
         ];
 
@@ -195,7 +199,9 @@ async function callAIWithCascade(systemPrompt, userMessage, geminiApiKey, openAi
     if (geminiApiKey) {
         const geminiModels = [
             { name: 'gemini-3.7-flash', thinkingBudget: 4096, label: 'Google Gemini 3.7 Flash (High Reasoning)' },
-            { name: 'gemini-3.6-flash', thinkingBudget: 0, label: 'Google Gemini 3.6 Flash' }
+            { name: 'gemini-2.5-flash', thinkingBudget: 0, label: 'Google Gemini 2.5 Flash' },
+            { name: 'gemini-2.0-flash', thinkingBudget: 0, label: 'Google Gemini 2.0 Flash' },
+            { name: 'gemini-1.5-pro', thinkingBudget: 0, label: 'Google Gemini 1.5 Pro' }
         ];
 
         for (const m of geminiModels) {
@@ -218,16 +224,23 @@ async function callAIWithCascade(systemPrompt, userMessage, geminiApiKey, openAi
 async function callOpenAISingle(systemPrompt, userMessage, apiKey, model) {
     const url = 'https://api.openai.com/v1/chat/completions';
     const messages = [];
+    const isReasoningModel = model.startsWith('o1') || model.startsWith('o3');
+
     if (systemPrompt) {
-        messages.push({ role: 'system', content: systemPrompt });
+        messages.push({ role: isReasoningModel ? 'developer' : 'system', content: systemPrompt });
     }
     messages.push({ role: 'user', content: userMessage });
 
     const payload = {
         model: model,
         messages: messages,
-        temperature: 0.85
+        response_format: { type: "json_object" }
     };
+
+    // OpenAI Reasoning models (o1, o3-mini) do not accept custom temperature parameter
+    if (!isReasoningModel) {
+        payload.temperature = 0.85;
+    }
 
     const response = await fetch(url, {
         method: 'POST',
