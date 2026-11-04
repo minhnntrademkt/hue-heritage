@@ -2,10 +2,9 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="theme-color" content="#0E0B14">
     <title>Huế Heritage – AI Storyboard & Marketing Dashboard v10.0</title>
     <meta name="title" content="Huế Heritage – AI Storyboard & Marketing Dashboard v10.0">
     <meta name="description" content="Hệ thống khởi tạo kịch bản phân cảnh video marketing ngắn AI chuẩn 4 giai đoạn cho dự án Huế Heritage kề bên Sông Hương.">
@@ -25,727 +24,172 @@
     <meta name="twitter:title" content="Huế Heritage – AI Storyboard & Marketing Dashboard v10.0">
     <meta name="twitter:description" content="Hệ thống khởi tạo kịch bản phân cảnh video marketing ngắn AI chuẩn 4 giai đoạn cho dự án Huế Heritage kề bên Sông Hương.">
     <meta name="twitter:image" content="https://hue-heritage.vercel.app/og-image-v2.png?v=10.0">
-    
-    <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=10.0">
-    <!-- SheetJS with full styling support for colors, borders, and fonts -->
-    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js?v=10.0"></script>
-
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="app.css?v=20261104">
     <style>
         :root {
-            --bg-primary: #0D0914;
-            --bg-secondary: #161024;
-            --bg-tertiary: #201733;
-            --accent-gold: #D4AF37;
-            --accent-gold-hover: #F3E5AB;
-            --text-main: #E9E4F0;
-            --text-muted: #9D93A8;
-            --border-color: rgba(212, 175, 55, 0.2);
-            --card-glass: rgba(22, 16, 36, 0.75);
-            --shadow-gold: 0 8px 32px 0 rgba(212, 175, 55, 0.12);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            color: #FFFFFF;
-        }
-
-        /* Layout */
-        .app-container {
-            display: grid;
-            grid-template-columns: 440px 1fr;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        /* Sidebar - Optimized single-frame for macOS & Modern Monitors */
-        .sidebar {
-            background-color: var(--bg-secondary);
-            border-right: 1px solid var(--border-color);
-            padding: 16px 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            overflow-y: auto;
-            height: 100vh;
-            box-sizing: border-box;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
-        }
-
-        .brand-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brand-logo {
-            font-size: 22px;
-            color: var(--accent-gold);
-            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
-        }
-
-        .brand h2 {
-            font-size: 20px;
-            letter-spacing: 0.5px;
-            color: #FFFFFF;
-            margin: 0;
-        }
-
-        .brand h2 span {
-            color: var(--accent-gold);
-            font-weight: 700;
-        }
-
-        .form-grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .form-group label {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .form-input {
-            background-color: var(--bg-tertiary);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 6px;
-            padding: 8px 12px;
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 13px;
-            transition: all 0.2s ease;
-            box-sizing: border-box;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
-        }
-
-        textarea.form-input {
-            resize: none;
-            min-height: 42px;
-            height: 42px;
-            line-height: 1.4;
-        }
-
-        .select-wrapper {
-            position: relative;
-        }
-
-        .select-wrapper::after {
-            content: '\f107';
-            font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            pointer-events: none;
-            font-size: 11px;
-        }
-
-        select.form-input {
-            appearance: none;
-            width: 100%;
-            cursor: pointer;
-            padding-right: 28px;
-        }
-
-        /* Buttons */
-        .btn-group {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
-            margin-top: 4px;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, #d4af37, #aa820a);
-            color: #0D0914;
-            border: none;
-            border-radius: 6px;
-            padding: 10px 14px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
-        }
-
-        .btn:hover {
-            filter: brightness(1.1);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35);
-        }
-
-        .btn-export-excel {
-            background: linear-gradient(135deg, #107c41 0%, #0c592e 100%);
-            color: #FFFFFF !important;
-            border: 1px solid #16a34a;
-            border-radius: 20px;
-            padding: 6px 16px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 10px rgba(16, 124, 65, 0.35);
-        }
-
-        .btn-export-excel:hover {
-            background: linear-gradient(135deg, #16a34a 0%, #107c41 100%);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 14px rgba(16, 124, 65, 0.5);
-            color: #FFFFFF !important;
-        }
-
-        .btn-export-excel i {
-            color: #FFFFFF !important;
-            font-size: 14px;
-        }
-
-        /* Quick Samples */
-        .samples-section {
-            border-top: 1px solid rgba(212, 175, 55, 0.15);
-            padding-top: 10px;
-        }
-
-        .samples-section h4 {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-
-        .sample-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .sample-btn {
-            background-color: var(--bg-tertiary);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 6px;
-            padding: 7px 10px;
-            color: var(--text-main);
-            font-size: 12px;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .sample-btn:hover {
-            border-color: var(--accent-gold);
-            background-color: rgba(212, 175, 55, 0.08);
-            color: #FFFFFF;
-        }
-
-        .sample-btn i {
-            color: var(--accent-gold);
-            opacity: 0.8;
-        }
-
-        /* Main Content View */
-        .main-content {
-            padding: 24px 32px;
-            overflow-y: auto;
-            height: 100vh;
-            box-sizing: border-box;
-        }
-
-        .content-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
-        }
-
-        .content-header-info h2 {
-            font-size: 24px;
-            margin-bottom: 2px;
-            color: var(--accent-gold);
-        }
-
-        .content-header-info p {
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        .status-badge {
-            background-color: rgba(212, 175, 55, 0.1);
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-gold);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .status-badge.loading i {
-            animation: spin 1s linear infinite;
-        }
-
-        /* Feed Layout */
-        .storyboard-feed {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        /* Scene Card - Full Width Studio Layout (No Phone Mockup) */
-        .scene-card {
-            background: var(--card-glass);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 20px 22px;
-            backdrop-filter: blur(10px);
-            box-shadow: var(--shadow-gold);
-            transition: all 0.3s ease;
-        }
-
-        .scene-card:hover {
-            border-color: rgba(212, 175, 55, 0.4);
-            box-shadow: 0 12px 40px 0 rgba(212, 175, 55, 0.18);
-        }
-
-        .scene-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .scene-badge-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .scene-number {
-            background: var(--accent-gold);
-            color: #0D0914;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 12px;
-            padding: 2px 8px;
-            border-radius: 4px;
-        }
-
-        .scene-duration {
-            color: var(--text-muted);
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .scene-touchpoint {
-            color: var(--accent-gold);
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        /* 3-Column Studio Grid for Storyboard Card */
-        .scene-body {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr 1.3fr;
-            gap: 16px;
-        }
-
-        @media (max-width: 1280px) {
-            .scene-body {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .scene-body {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .detail-block {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .detail-block h5 {
-            font-size: 11px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .detail-block h5 i {
-            color: var(--accent-gold);
-        }
-
-        .detail-content {
-            background-color: var(--bg-tertiary);
-            border-radius: 8px;
-            padding: 12px 14px;
-            font-size: 13.5px;
-            color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            line-height: 1.5;
-            height: 100%;
-            box-sizing: border-box;
-        }
-
-        .text-overlay-content {
-            background-color: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-left: 4px solid var(--accent-gold);
-            border-radius: 8px;
-            padding: 12px 14px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            font-size: 13.5px;
-            color: #FFFFFF;
-            line-height: 1.5;
-            height: 100%;
-            box-sizing: border-box;
-        }
-
-        .vo-content {
-            background-color: rgba(212, 175, 55, 0.05);
-            border: 1px dashed rgba(212, 175, 55, 0.3);
-            border-radius: 8px;
-            padding: 12px 14px;
-            font-size: 13.5px;
-            color: #FFFFFF;
-            font-style: italic;
-            line-height: 1.5;
-            height: 100%;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        /* Voice Waveform Simulator */
-        .audio-waveform-sim {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            margin-top: 10px;
-            background: rgba(0,0,0,0.35);
-            padding: 5px 12px;
-            border-radius: 20px;
-            width: fit-content;
-            cursor: pointer;
-            user-select: none;
-            transition: all 0.2s ease;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-        }
-
-        .audio-waveform-sim:hover {
-            background: rgba(212, 175, 55, 0.15);
-            border-color: var(--accent-gold);
-        }
-
-        .wave-bar {
-            width: 3px;
-            background-color: var(--accent-gold);
-            border-radius: 3px;
-            transition: height 0.2s ease;
-        }
-
-        .audio-waveform-sim.playing .wave-bar {
-            animation: pulse-wave 0.6s ease-in-out infinite alternate;
-        }
-
-        @keyframes pulse-wave {
-            0% { transform: scaleY(0.4); }
-            100% { transform: scaleY(1.3); }
-        }
-
-
-        .mockup-header-branding span {
-            font-family: 'Playfair Display', serif;
-            font-size: 13px;
-            letter-spacing: 2px;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            background: rgba(0,0,0,0.4);
-            padding: 4px 12px;
-            border-radius: 12px;
-        }
-
-        /* Empty state */
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            background: var(--card-glass);
-            border: 1px dashed var(--border-color);
-            border-radius: 16px;
-            margin-top: 20px;
-        }
-
-        .empty-icon {
-            font-size: 54px;
-            color: var(--accent-gold);
-            opacity: 0.4;
-            margin-bottom: 14px;
-        }
-
-        .empty-state p {
-            color: var(--text-muted);
-            font-size: 15px;
-            max-width: 420px;
-            margin: 0 auto 20px auto;
-        }
-
-        /* Mobile & Tablet Responsive Queries */
-        @media (max-width: 992px) {
-            .app-container {
-                display: flex;
-                flex-direction: column;
-                min-height: 100vh;
-            }
-
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-                top: 0;
-                border-right: none;
-                border-bottom: 1px solid var(--border-color);
-                padding: 20px;
-            }
-
-            .main-content {
-                width: 100%;
-                height: auto;
-                padding: 20px 15px;
-            }
-
-            .scene-body {
-                display: flex;
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .mobile-mockup {
-                width: 100%;
-                max-width: 320px;
-                height: 480px;
-                margin: 0 auto;
-            }
-
-            .form-input {
-                font-size: 16px; /* Prevents auto-zoom on iOS Safari */
-            }
+            --font-display: 'Playfair Display', Georgia, serif;
+            --bg: #0E0B14;
+            --surface: #16121F;
+            --surface-2: #1F1A2C;
+            --surface-soft: #141019;
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #E4DFEB;
+            --text-strong: #FFFFFF;
+            --text-soft: #C2BACD;
+            --muted: #9A93A8;
+            --accent: #D4AF37;
+            --accent-soft: rgba(212, 175, 55, 0.14);
+            --accent-ink: #1A1405;
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" defer></script>
 </head>
-<body>
+<body data-view="brief">
 
-    <div class="app-container">
-        
-        <!-- SIDEBAR CONTROLS (OPTIMIZED SINGLE VIEWPORT FOR MACOS & PC) -->
-        <aside class="sidebar">
+    <!-- Thanh trên cùng (chỉ hiện trên điện thoại) -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-crown"></i></div>
+            <div>
+                <div class="brand-name">Huế <span>Heritage</span></div>
+            </div>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="Chuyển màn hình">
+            <button class="tab" type="button" role="tab" data-tab="brief" aria-selected="true"><i class="fa-solid fa-pen-to-square"></i> Brief</button>
+            <button class="tab" type="button" role="tab" data-tab="script" aria-selected="false"><i class="fa-solid fa-film"></i> Kịch bản <span class="count scene-count">0</span></button>
+        </nav>
+    </header>
+
+    <div class="app">
+
+        <!-- BRIEF -->
+        <aside class="panel-brief" aria-label="Brief chiến dịch">
             <div class="brand">
-                <div class="brand-info">
-                    <i class="fa-solid fa-crown brand-logo"></i>
-                    <h2>Huế <span>Heritage</span></h2>
+                <div class="brand-icon"><i class="fa-solid fa-crown"></i></div>
+                <div>
+                    <div class="brand-name">Huế <span>Heritage</span></div>
+                    <div class="brand-sub">Storyboard video marketing</div>
                 </div>
-                <span style="font-size: 11px; color: var(--accent-gold); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 4px; background: rgba(212,175,55,0.08);">v10.0</span>
             </div>
 
-            <!-- Compact AI Engine Badge -->
-            <div style="background: rgba(16, 163, 127, 0.08); border: 1px solid rgba(16, 163, 127, 0.25); border-radius: 6px; padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px;">
-                <span style="color: #4ade80; font-weight: 600;"><i class="fa-solid fa-bolt"></i> OpenAI GPT-4.5 / 4o / o3-mini</span>
-                <span style="color: var(--accent-gold); font-size: 10px;"><i class="fa-solid fa-shield-halved"></i> Auto-Fallback Gemini</span>
-            </div>
+            <section>
+                <h2 class="section-title">Brief chiến dịch</h2>
 
-            <!-- Form Grid: 2 columns for Product & Duration -->
-            <div class="form-grid-2">
-                <div class="form-group">
-                    <label for="apartmentType">Loại Sản Phẩm</label>
-                    <div class="select-wrapper">
-                        <select id="apartmentType" class="form-input">
+                <div class="field-row">
+                    <div class="field">
+                        <label for="apartmentType">Loại sản phẩm</label>
+                        <select id="apartmentType" class="input">
                             <option value="Can ho Heritage 3 Phong Ngu" selected>Căn 3PN (85-120m²)</option>
                             <option value="Biet thu tren khong Sky Villa">Sky Villa (138-289m²)</option>
                         </select>
                     </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="duration">Thời Lượng Video</label>
-                    <div class="select-wrapper">
-                        <select id="duration" class="form-input">
-                            <option value="45 giây (0:45)">45 Giây (0:45)</option>
-                            <option value="50 giây (0:50)">50 Giây (0:50)</option>
-                            <option value="60 giây (1:00)" selected>60s / 1 Phút</option>
-                            <option value="75 giây (1:15)">75s (1:15)</option>
-                            <option value="90 giây (1:30)">90s (1:30)</option>
+                    <div class="field">
+                        <label for="duration">Thời lượng</label>
+                        <select id="duration" class="input">
+                            <option value="45 giây (0:45)">45 giây</option>
+                            <option value="50 giây (0:50)">50 giây</option>
+                            <option value="60 giây (1:00)" selected>60 giây</option>
+                            <option value="75 giây (1:15)">75 giây</option>
+                            <option value="90 giây (1:30)">90 giây</option>
                         </select>
                     </div>
                 </div>
-            </div>
 
-            <!-- Target Audience -->
-            <div class="form-group">
-                <label for="targetAudience">Target Đối Tượng Khách Hàng</label>
-                <textarea id="targetAudience" class="form-input" placeholder="Gợi ý: Kiều bào / Con xứ Huế xa quê mua di sản Đợt 3 vinh quy bái tổ..."></textarea>
-            </div>
-
-            <!-- Campaign Message -->
-            <div class="form-group">
-                <label for="message">Thông Điệp Chủ Đạo Chiến Dịch</label>
-                <textarea id="message" class="form-input" placeholder="Gợi ý: Mở bán giỏ hàng Đợt 3 di sản sông Hương nhận chiết khấu đến 15%..."></textarea>
-            </div>
-
-            <!-- Hook -->
-            <div class="form-group">
-                <label for="hook">Ý Tưởng Hook (0-3s đầu)</label>
-                <textarea id="hook" class="form-input" placeholder="Gợi ý: Đâu là gia sản truyền đời giá trị nhất Đợt 3 bên dòng Hương Giang?..."></textarea>
-            </div>
-
-            <!-- Compact Reference Section -->
-            <div class="form-group" style="background: rgba(255,255,255,0.02); border: 1px dashed rgba(212, 175, 55, 0.2); border-radius: 6px; padding: 8px 10px;">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-                    <label style="color: var(--accent-gold); font-size: 11px; margin: 0;"><i class="fa-solid fa-photo-film"></i> Mẫu Tham Khảo (Tùy Chọn)</label>
-                    <span style="font-size: 10px; color: var(--accent-gold); cursor: pointer; text-decoration: underline;" onclick="document.getElementById('refFileInput').click()"><i class="fa-solid fa-upload"></i> Nạp Excel/Video</span>
+                <div class="field">
+                    <label for="targetAudience">Khách hàng mục tiêu</label>
+                    <textarea id="targetAudience" class="input" rows="2"></textarea>
                 </div>
-                <input type="file" id="refFileInput" accept=".txt,.md,.doc,.docx,.json,.csv,.xls,.xlsx,.mp4,.mov,.webm,.avi" style="display:none;" onchange="handleRefFileUpload(event)">
-                <input type="url" id="refVideoUrl" class="form-input" placeholder="Dán link video TikTok/Reels mẫu..." style="padding: 6px 10px; font-size: 12px; height: 30px; margin-bottom: 4px;">
-                <textarea id="refScriptText" class="form-input" placeholder="Dán kịch bản mẫu đối thủ hoặc text tham khảo..." style="height: 32px; font-size: 12px;"></textarea>
-                <video id="refVideoPreview" controls style="display:none; width:100%; border-radius:6px; margin-top:4px; max-height:100px; object-fit:cover;"></video>
-                <div id="refFileStatus" style="display:none; font-size:11px; color:var(--accent-gold); align-items:center; gap:6px; margin-top:4px;">
-                    <i class="fa-solid fa-file-circle-check"></i> <span id="refFileName">File đã nạp</span>
-                    <i class="fa-solid fa-xmark" style="cursor:pointer; margin-left:auto;" onclick="clearRefFile()"></i>
+                <div class="field">
+                    <label for="message">Thông điệp chính</label>
+                    <textarea id="message" class="input" rows="2"></textarea>
                 </div>
-            </div>
-
-            <!-- Generate Action Button -->
-            <div class="btn-group">
-                <button class="btn" id="btnGenerate" onclick="generateStoryboard()">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> TẠO KỊCH BẢN NGAY
-                </button>
-            </div>
-
-            <!-- Quick Pre-loaded Templates -->
-            <div class="samples-section">
-                <h4>Kịch bản mẫu sẵn (Xem ngay)</h4>
-                <div class="sample-buttons">
-                    <button class="sample-btn" onclick="loadSample('vinhquy')">
-                        <span><i class="fa-solid fa-torii-gate"></i> Vinh Quy Bái Tổ (Xứ Huế)</span>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                    <button class="sample-btn" onclick="loadSample('disan')">
-                        <span><i class="fa-solid fa-gem"></i> Sưu Tầm Di Sản (Sông Hương)</span>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                    <button class="sample-btn" onclick="loadSample('nghiduong')">
-                        <span><i class="fa-solid fa-crown"></i> Nghỉ Dưỡng Hoàng Gia 5*</span>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
+                <div class="field">
+                    <label for="hook">Ý tưởng hook (3 giây đầu)</label>
+                    <textarea id="hook" class="input" rows="2"></textarea>
                 </div>
-            </div>
+
+                <details class="ref">
+                    <summary><i class="fa-solid fa-photo-film"></i> Mẫu tham khảo <span class="opt">(tuỳ chọn)</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="ref-body">
+                        <input type="url" id="refVideoUrl" class="input" placeholder="Link video TikTok / Reels mẫu" inputmode="url">
+                        <textarea id="refScriptText" class="input" rows="3" placeholder="Dán kịch bản mẫu hoặc ghi chú tham khảo"></textarea>
+                        <button type="button" class="link-btn" data-action="upload"><i class="fa-solid fa-upload"></i> Nạp file (Excel, CSV, TXT, video)</button>
+                        <input type="file" id="refFileInput" accept=".txt,.md,.json,.csv,.xls,.xlsx,.mp4,.mov,.webm" hidden>
+                        <video id="refVideoPreview" class="ref-video" controls playsinline hidden></video>
+                        <div id="refFileStatus" class="file-status" hidden>
+                            <i class="fa-solid fa-file-circle-check"></i>
+                            <span id="refFileName"></span>
+                            <button type="button" data-action="clear-ref" aria-label="Bỏ file"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <button type="button" class="btn btn-primary btn-block generate-desktop" data-action="generate"><i class="fa-solid fa-wand-magic-sparkles"></i> Tạo kịch bản</button>
+
+            <section>
+                <h2 class="section-title">Kịch bản mẫu</h2>
+                <div class="samples" id="samples"></div>
+            </section>
         </aside>
 
-        <!-- MAIN STORYBOARD VIEW -->
-        <main class="main-content">
-            <header class="content-header">
-                <div class="content-header-info">
-                    <h2>Huế Heritage – Storyboard Dashboard</h2>
-                    <p id="campaignInfoText">Hãy điền thông tin chiến dịch bên trái và bấm Tạo Kịch Bản, hoặc bấm Kịch bản mẫu cài sẵn để xem ngay.</p>
+        <!-- KỊCH BẢN -->
+        <main class="panel-script" aria-live="polite">
+            <div class="script-head">
+                <div>
+                    <h1 class="script-title" id="scriptTitle">Kịch bản</h1>
+                    <p class="script-meta" id="scriptMeta"></p>
                 </div>
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <button class="btn-export-excel" onclick="exportToExcel()" title="Tải kịch bản về dạng file Excel .xlsx">
-                        <i class="fa-solid fa-file-excel"></i> Xuất File Excel
-                    </button>
-                    <div id="statusIndicator" class="status-badge">
-                        <i class="fa-solid fa-check-circle"></i> Sẵn sàng
-                    </div>
+                <div class="script-actions">
+                    <button type="button" class="btn btn-ghost" data-action="copy" title="Copy bảng để dán vào Google Sheets"><i class="fa-solid fa-table"></i> Copy cho Google Sheets</button>
+                    <button type="button" class="btn btn-primary" data-action="export"><i class="fa-solid fa-file-arrow-down"></i> Xuất Excel</button>
                 </div>
-            </header>
-
-            <!-- Feed Output Area -->
-            <section class="storyboard-feed" id="storyboardFeed">
-                <div class="empty-state">
-                    <i class="fa-solid fa-crown empty-icon"></i>
-                    <h3>Chào mừng đến với Huế Heritage Storyboard</h3>
-                    <p>Hệ thống AI Storyboard chuyên biệt cho bất động sản di sản Cố Đô Huế, thiết kế chuẩn Host người thật và hiển thị mô phỏng điện thoại.</p>
-                    <button class="btn btn-secondary" onclick="loadSample('vinhquy')">Xem mẫu demo ngay</button>
-                </div>
-            </section>
+            </div>
+            <p class="script-hint"><i class="fa-solid fa-pen"></i> Bấm vào chữ để sửa. Nội dung đã sửa sẽ được đưa vào file xuất.</p>
+            <section class="feed" id="feed"></section>
         </main>
-
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // API Key được bảo mật trên Vercel Server — không còn lưu trong client
+    <!-- Thanh thao tác dưới cùng (chỉ hiện trên điện thoại) -->
+    <div class="actionbar">
+        <button type="button" class="btn btn-primary" data-for="brief" data-action="generate"><i class="fa-solid fa-wand-magic-sparkles"></i> Tạo kịch bản</button>
+        <button type="button" class="btn btn-ghost" data-for="script" data-action="copy"><i class="fa-solid fa-table"></i> Copy Sheets</button>
+        <button type="button" class="btn btn-primary" data-for="script" data-action="export"><i class="fa-solid fa-file-arrow-down"></i> Xuất Excel</button>
+    </div>
 
-        // Preloaded Demos for Huế Heritage (Được tinh chỉnh đỉnh cao theo phong cách GPT-4o - Giai Đoạn Đợt 3)
-        const STATIC_DEMOS = {
+    <!-- Hướng dẫn khi mở trong Zalo / Facebook / Messenger -->
+    <div class="sheet-backdrop" id="inAppSheet" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="inAppTitle">
+            <button type="button" class="sheet-close" data-action="close-sheet" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="inAppTitle">Ứng dụng này không cho tải file</h3>
+            <p>Trình duyệt bên trong Zalo, Facebook hay Messenger chặn việc tải file. Bạn chọn một trong hai cách:</p>
+            <ol>
+                <li><strong>Copy cho Google Sheets:</strong> bấm nút bên dưới, mở Google Sheets, chọn ô A1 rồi dán.</li>
+                <li><strong>Mở bằng Safari / Chrome:</strong> bấm ••• ở góc màn hình, chọn “Mở bằng trình duyệt”, rồi bấm Xuất Excel lại.</li>
+            </ol>
+            <div class="sheet-actions">
+                <button type="button" class="btn btn-primary" data-action="copy"><i class="fa-solid fa-table"></i> Copy cho Google Sheets</button>
+                <button type="button" class="btn btn-ghost" data-action="copy-link"><i class="fa-solid fa-link"></i> Copy link trang</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        window.STORYBOARD_CONFIG = {
+            projectName: "Huế Heritage",
+            exportTitle: "HUẾ HERITAGE",
+            fileSlug: "Hue_Heritage",
+            defaultSample: "vinhquy",
+            samples: [{"id": "vinhquy", "label": "Vinh Quy Bái Tổ (Xứ Huế)", "icon": "fa-torii-gate"}, {"id": "disan", "label": "Sưu Tầm Di Sản (Sông Hương)", "icon": "fa-gem"}, {"id": "nghiduong", "label": "Nghỉ Dưỡng Hoàng Gia 5*", "icon": "fa-crown"}],
+            driveLink: "https://drive.google.com/drive/folders/1T2Z_wMjWnyPGG25SN89PwcVGbyNKn7XU",
+            hints: {"target": "Kiều bào / Con xứ Huế xa quê mua di sản Đợt 3 vinh quy bái tổ", "message": "Mở bán giỏ hàng Đợt 3 di sản sông Hương nhận chiết khấu đến 15%", "hook": "Đâu là gia sản truyền đời giá trị nhất Đợt 3 bên dòng Hương Giang?"},
+            demos: {
             vinhquy: [
                 {
                     stt: 1,
@@ -848,674 +292,9 @@
                     vo: "Đặt chỗ ưu tiên Đợt 3 chỉ 50 triệu đồng – cam kết hoàn phí 100%. Hãy gọi ngay Hotline để sở hữu không gian nghỉ dưỡng di sản độc bản bên dòng sông Hương!"
                 }
             ]
+        }
         };
-
-        // Load Sample helper (Xem mẫu không ghi đè form nhập liệu)
-        function loadSample(type) {
-            const scenes = STATIC_DEMOS[type];
-            if (!scenes) return;
-
-            let campaignName = "";
-            if (type === 'vinhquy') campaignName = "Vinh Quy Bái Tổ (Xứ Huế)";
-            if (type === 'disan') campaignName = "Sưu Tầm Di Sản (Sông Hương)";
-            if (type === 'nghiduong') campaignName = "Nghỉ Dưỡng Hoàng Gia 5*";
-
-            document.getElementById('campaignInfoText').innerHTML = `Đang xem kịch bản mẫu: <strong>${campaignName}</strong> (Dự án Huế Heritage)`;
-            renderStoryboard(scenes);
-        }
-
-        // Reset App Form
-        function resetApp() {
-            document.getElementById('targetAudience').value = '';
-            document.getElementById('message').value = '';
-            document.getElementById('hook').value = '';
-            document.getElementById('campaignInfoText').innerText = 'Hãy điền thông tin chiến dịch bên trái và bấm Tạo Kịch Bản, hoặc bấm Kịch bản mẫu cài sẵn để xem ngay.';
-            document.getElementById('statusIndicator').className = 'status-badge';
-            document.getElementById('statusIndicator').innerHTML = '<i class="fa-solid fa-check-circle"></i> Sẵn sàng';
-
-            document.getElementById('storyboardFeed').innerHTML = `
-                <div class="empty-state">
-                    <i class="fa-solid fa-crown empty-icon"></i>
-                    <h3>Chào mừng đến với Huế Heritage Storyboard</h3>
-                    <p>Hệ thống AI Storyboard chuyên biệt cho bất động sản di sản Cố Đô Huế, thiết kế chuẩn Host người thật và hiển thị mô phỏng điện thoại.</p>
-                    <button class="btn btn-secondary" onclick="loadSample('vinhquy')">Xem mẫu demo ngay</button>
-                </div>
-            `;
-        }
-
-        // Native TTS Fallback
-        function fallbackToNativeTTS(text, element) {
-            const cleanedText = text.replace(/<[^>]*>/g, '').trim();
-            const utterance = new SpeechSynthesisUtterance(cleanedText);
-            utterance.lang = "vi-VN"; 
-
-            const currentVoices = window.speechSynthesis.getVoices();
-            const viVoice = currentVoices.find(voice => 
-                voice.lang.toLowerCase().replace('_', '-').includes('vi-vn') || 
-                voice.lang.toLowerCase().startsWith('vi')
-            );
-            
-            if (viVoice) utterance.voice = viVoice;
-            utterance.rate = 0.92;
-
-            utterance.onend = () => {
-                element.classList.remove('playing');
-                element.querySelector('.play-icon').className = 'fa-solid fa-play play-icon';
-            };
-
-            utterance.onerror = () => {
-                element.classList.remove('playing');
-                element.querySelector('.play-icon').className = 'fa-solid fa-play play-icon';
-            };
-
-            element.classList.add('playing');
-            element.querySelector('.play-icon').className = 'fa-solid fa-stop play-icon';
-            window.speechSynthesis.speak(utterance);
-        }
-
-        // Play Vietnamese Voice Synthesis
-        function playVoice(element, text) {
-            if (element.classList.contains('playing')) {
-                if (element.currentAudio) {
-                    element.currentAudio.pause();
-                    element.currentAudio = null;
-                }
-                if (window.speechSynthesis) window.speechSynthesis.cancel();
-                element.classList.remove('playing');
-                element.querySelector('.play-icon').className = 'fa-solid fa-play play-icon';
-                return;
-            }
-
-            document.querySelectorAll('.audio-waveform-sim.playing').forEach(el => {
-                el.classList.remove('playing');
-                el.querySelector('.play-icon').className = 'fa-solid fa-play play-icon';
-                if (el.currentAudio) {
-                    el.currentAudio.pause();
-                    el.currentAudio = null;
-                }
-            });
-            if (window.speechSynthesis) window.speechSynthesis.cancel();
-
-            const cleanedText = text.replace(/<[^>]*>/g, '').trim();
-            const sentences = cleanedText.match(/[^.!?]+[.!?]*/g) || [cleanedText];
-            let chunks = [];
-            
-            sentences.forEach(s => {
-                let str = s.trim();
-                if (!str) return;
-                if (str.length > 150) {
-                    let subparts = str.split(',');
-                    subparts.forEach(sp => {
-                        let trimmed = sp.trim();
-                        if (trimmed) chunks.push(trimmed);
-                    });
-                } else {
-                    chunks.push(str);
-                }
-            });
-
-            if (chunks.length === 0) {
-                fallbackToNativeTTS(cleanedText, element);
-                return;
-            }
-
-            let currentChunkIndex = 0;
-            function playNextChunk() {
-                if (currentChunkIndex >= chunks.length || !element.classList.contains('playing')) {
-                    element.classList.remove('playing');
-                    element.querySelector('.play-icon').className = 'fa-solid fa-play play-icon';
-                    element.currentAudio = null;
-                    return;
-                }
-
-                const encodeText = encodeURIComponent(chunks[currentChunkIndex]);
-                const ttsUrl = window.location.protocol.startsWith('http') 
-                    ? `/api/tts?text=${encodeText}`
-                    : `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeText}&tl=vi&client=tw-ob`;
-
-                const audio = new Audio(ttsUrl);
-                element.currentAudio = audio;
-
-                audio.play().then(() => {
-                    audio.onended = () => {
-                        currentChunkIndex++;
-                        playNextChunk();
-                    };
-                }).catch(err => {
-                    console.warn("Audio stream blocked, fallback to Native TTS");
-                    fallbackToNativeTTS(cleanedText, element);
-                });
-            }
-
-            element.classList.add('playing');
-            element.querySelector('.play-icon').className = 'fa-solid fa-stop play-icon';
-            playNextChunk();
-        }
-
-        // Export Storyboard to Excel (.xlsx) chuẩn Master Template Marketing với Màu sắc & Định dạng 100%
-        function exportToExcel() {
-            if (!window.currentScenes || window.currentScenes.length === 0) {
-                alert("Chưa có kịch bản nào được tạo. Vui lòng bấm 'Tạo Kịch Bản' hoặc chọn kịch bản mẫu trước!");
-                return;
-            }
-
-            const isHue = document.title.includes("Huế");
-            const projectTitle = isHue ? "HUẾ HERITAGE" : "PENINSULA PRIVATE";
-            const apartment = document.getElementById('apartmentType') ? document.getElementById('apartmentType').value : 'Căn Hộ Cao Cấp';
-            const durationSelect = document.getElementById('duration') ? document.getElementById('duration').value : '60 giây';
-            const ctaValue = document.getElementById('message') && document.getElementById('message').value.trim() ? document.getElementById('message').value.trim() : "Đăng ký nhận Bảng giá đợt 1 / Liên hệ Hotline [SỐ] ngay";
-
-            const now = new Date();
-            const currentDateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
-            const dueDate = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000);
-            const dueDateStr = `${dueDate.getDate()}/${dueDate.getMonth() + 1}/${dueDate.getFullYear()}`;
-
-            // High-Contrast Solid Color Definitions (Đảm bảo 100% chữ đen đậm rõ nét trên mọi phiên bản Excel)
-            const colorBlack = { rgb: "000000" };
-            const colorNavy = { rgb: "1E3A8A" };
-            const colorDarkRed = { rgb: "991B1B" };
-
-            const fontCalibri = { name: "Calibri", size: 10, color: colorBlack };
-            const fontBold = { name: "Calibri", size: 10, bold: true, color: colorBlack };
-            const fontHeader = { name: "Calibri", size: 11, bold: true, color: colorBlack };
-            const fontTitle = { name: "Calibri", size: 12, bold: true, color: colorNavy };
-
-            // High-Contrast Soft Fills
-            const fillWhite = { fgColor: { rgb: "FFFFFF" } };
-            const fillHeader = { fgColor: { rgb: "E2E8F0" } }; // Soft Crisp Slate Grey/Blue
-            const fillHighlight = { fgColor: { rgb: "FEF08A" } }; // Soft Warm Light Yellow
-            const fillBanner = { fgColor: { rgb: "FED7AA" } }; // Soft Warm Peach Banner
-
-            const borderThin = {
-                top: { style: "thin", color: { rgb: "64748B" } },
-                bottom: { style: "thin", color: { rgb: "64748B" } },
-                left: { style: "thin", color: { rgb: "64748B" } },
-                right: { style: "thin", color: { rgb: "64748B" } }
-            };
-
-            const cellTitle = (val) => ({ 
-                v: val !== undefined && val !== null ? String(val) : "", 
-                t: 's', 
-                s: { font: fontTitle } 
-            });
-            
-            const cellBorder = (val, isCenter = false, bold = false) => ({
-                v: val !== undefined && val !== null ? String(val) : "",
-                t: 's',
-                s: {
-                    fill: fillWhite,
-                    font: bold ? fontBold : fontCalibri,
-                    alignment: { vertical: "center", horizontal: isCenter ? "center" : "left", wrapText: true },
-                    border: borderThin
-                }
-            });
-
-            const cellYellow = (val, isCenter = true) => ({
-                v: val !== undefined && val !== null ? String(val) : "",
-                t: 's',
-                s: {
-                    fill: fillHighlight,
-                    font: fontBold,
-                    alignment: { vertical: "center", horizontal: isCenter ? "center" : "left", wrapText: true },
-                    border: borderThin
-                }
-            });
-
-            const cellPinkHeader = (val) => ({
-                v: val !== undefined && val !== null ? String(val) : "",
-                t: 's',
-                s: {
-                    fill: fillHeader,
-                    font: fontHeader,
-                    alignment: { vertical: "center", horizontal: "center", wrapText: true },
-                    border: borderThin
-                }
-            });
-
-            const cellOrangeBanner = (val) => ({
-                v: val !== undefined && val !== null ? String(val) : "",
-                t: 's',
-                s: {
-                    fill: fillBanner,
-                    font: { name: "Calibri", size: 11, bold: true, color: colorBlack },
-                    alignment: { vertical: "center", horizontal: "left" },
-                    border: borderThin
-                }
-            });
-
-            const cellRedText = (val, isBold = false) => ({
-                v: val !== undefined && val !== null ? String(val) : "",
-                t: 's',
-                s: {
-                    font: { name: "Calibri", size: 10, bold: isBold, color: colorDarkRed },
-                    alignment: { vertical: "center", horizontal: "left", wrapText: false }
-                }
-            });
-
-            const cellPlainNoWrap = (val, isBold = false) => ({
-                v: val !== undefined && val !== null ? String(val) : "",
-                t: 's',
-                s: {
-                    font: { name: "Calibri", size: 10, bold: isBold, color: colorBlack },
-                    alignment: { vertical: "center", horizontal: "left", wrapText: false }
-                }
-            });
-
-            const rows = [];
-
-            // --- SECTION 1: THÔNG TIN CƠ BẢN ---
-            rows.push([cellTitle("Thông tin cơ bản"), cellTitle(""), cellTitle("")]);
-            rows.push([cellTitle(""), cellBorder("Người gửi yêu cầu", false, true), cellBorder("Phòng Marketing")]);
-            rows.push([cellTitle(""), cellBorder("Ngày gửi yêu cầu", false, true), cellYellow(currentDateStr, false)]);
-            rows.push([cellTitle(""), cellBorder("Ngày cần hoàn thành", false, true), cellYellow(dueDateStr, false)]);
-            rows.push([cellTitle(""), cellBorder("Tên dự án", false, true), cellBorder(`${projectTitle} - ${apartment}`)]);
-            rows.push([]);
-
-            // --- SECTION 2: YÊU CẦU CỤ THỂ ---
-            rows.push([cellTitle("Yêu cầu cụ thể"), cellTitle(""), cellBorder("Gợi ý", true, true)]);
-            rows.push([cellTitle(""), cellBorder("Kênh phân phối chính", false, true), cellYellow("Facebook Ads, YouTube, TikTok..."), cellBorder("(Facebook Ads, YouTube, TikTok,..)")]);
-            rows.push([cellTitle(""), cellBorder("Độ dài VDO dự kiến", false, true), cellYellow(durationSelect), cellBorder("1:15-1:25")]);
-            rows.push([cellTitle(""), cellBorder("Tỉ lệ khung hình", false, true), cellYellow("Dọc 9:16 / Vuông 1:1 hoặc 3:4"), cellBorder("Vuông hoặc 3:4 (Facebook)")]);
-            rows.push([cellTitle(""), cellBorder("Call To Action (Kêu gọi hành động - BẮT BUỘC)", false, true), cellYellow(ctaValue), cellBorder("(Phải rõ ràng. VD: Đăng ký nhận Bảng giá / Liên hệ Hotline [SỐ] ngay)")]);
-            rows.push([cellTitle(""), cellBorder("Tài Nguyên Đính Kèm (Link Drive)", false, true), cellYellow(""), cellBorder("https://drive.google.com/drive/folders/1T2Z_wMjWnyPGG25SN89PwcVGbyNKn7XU")]);
-            rows.push([]);
-
-            // --- SECTION 3: YÊU CẦU KỊCH BẢN (CỐ ĐỊNH 100% TỪ MẪU) ---
-            rows.push([cellTitle("Yêu cầu kịch bản")]);
-            rows.push([
-                cellPinkHeader("STT"),
-                cellPinkHeader("Thời lượng\n(Dự kiến)"),
-                cellPinkHeader("Thông điệp muốn gửi đến KH\n(Tạo ra những điểm chạm về cảm xúc)"),
-                cellPinkHeader("Hình ảnh / Ghi chú quay (Visual)"),
-                cellPinkHeader("TEXT TRÊN MÀN HÌNH"),
-                cellPinkHeader("Nội dung Voice-over (VO)")
-            ]);
-            rows.push([
-                cellBorder("1", true),
-                cellBorder("[0:00 - 0:06]", true),
-                cellBorder("Chạm vào “nỗi đau” hoặc sự tò mò của khách hàng: áp lực tài chính, sống chật chội, đầu tư không hiệu quả, mong muốn nâng tầm cuộc sống."),
-                cellBorder("[Mô tả cụ thể hình ảnh tạo HOOK/Gây chú ý.]"),
-                cellBorder("Text ngắn, mạnh, tạo chú ý hoặc chạm đúng nỗi đau/vấn đề khách hàng đang gặp phải."),
-                cellBorder("Lời thoại gây chú ý, Câu hỏi giật gân, thống kê gây sốc, hình ảnh/lợi ích độc quyền, hoặc một vấn đề lớn khách hàng đang gặp phải.")
-            ]);
-            rows.push([
-                cellBorder("2", true),
-                cellBorder("[0:06 - 0:20]", true),
-                cellBorder("Giúp khách hàng hình dung về một cuộc sống lý tưởng hơn: vị trí thuận tiện, không gian sống thư giãn, tiện ích đầy đủ cho gia đình."),
-                cellBorder("[Mô tả: VD: Đồ họa vị trí, cảnh căn hộ mẫu (phòng khách).]"),
-                cellBorder("Text mô tả lợi ích sống, giá trị dự án hoặc tạo sự tò mò để giữ người xem tiếp tục theo dõi."),
-                cellBorder("Kích thích sự tò mò, bắt đầu xây dựng bối cảnh. Giới thiệu dự án, vị trí, hoặc tiện ích như một giải pháp cho vấn đề ở trên. Cung cấp thông tin quan trọng.")
-            ]);
-            rows.push([
-                cellBorder("3", true),
-                cellBorder("[0:20 - 0:45]", true),
-                cellBorder("Đánh mạnh vào cảm xúc “mong muốn sở hữu”: cuộc sống đẳng cấp, an tâm tài chính, cơ hội đầu tư tăng giá, nơi đáng sống cho cả gia đình."),
-                cellBorder("[Mô tả: VD: Cận cảnh tiện ích hồ bơi, đồ họa chính sách tài chính 0% Lãi suất.]"),
-                cellBorder("Text nhấn mạnh cảm xúc sở hữu, giá trị đầu tư, sự an tâm hoặc khác biệt nổi bật của dự án."),
-                cellBorder("Nhấn mạnh những giá trị cảm xúc, lợi ích tài chính (lợi nhuận, chính sách), hoặc chất lượng sống mà dự án mang lại.")
-            ]);
-            rows.push([
-                cellBorder("4", true),
-                cellBorder("[0:45 - Hết]", true),
-                cellBorder("Tạo cảm giác cấp bách và thôi thúc hành động: quỹ căn giới hạn, ưu đãi hiếm có, cơ hội sở hữu ngay hôm nay trước khi bỏ lỡ."),
-                cellBorder("[Mô tả: VD: Logo, Hotline chạy lớn, hình ảnh nhân viên tư vấn.]"),
-                cellBorder("Text mang tính kêu gọi hành động rõ ràng, tạo cảm giác cấp bách hoặc khan hiếm để thúc đẩy liên hệ."),
-                cellBorder("[Lời thoại Kêu gọi Hành động rõ ràng, kèm yếu tố khan hiếm/cấp bách. Thúc đẩy người xem thực hiện bước tiếp theo (Đăng ký, Gọi Hotline).]")
-            ]);
-            rows.push([]);
-
-            // --- SECTION 4: KỊCH BẢN CHI TIẾT (ĐỘNG TỪ AI) ---
-            rows.push([cellTitle("Kịch bản chi tiết")]);
-            rows.push([
-                cellOrangeBanner(`KỊCH BẢN CHI TIẾT - ${projectTitle} (${apartment})`),
-                cellOrangeBanner(""), cellOrangeBanner(""), cellOrangeBanner(""), cellOrangeBanner(""), cellOrangeBanner("")
-            ]);
-            rows.push([
-                cellPinkHeader("STT"),
-                cellPinkHeader("Thời lượng"),
-                cellPinkHeader("Thông điệp muốn gửi đến KH\n(Tạo ra những điểm chạm về cảm xúc)"),
-                cellPinkHeader("Hình ảnh / Ghi chú quay (Visual)"),
-                cellPinkHeader("TEXT TRÊN MÀN HÌNH"),
-                cellPinkHeader("Nội dung Voice-over (VO)")
-            ]);
-
-            window.currentScenes.forEach((scene, index) => {
-                rows.push([
-                    cellYellow(scene.stt || (index + 1), true),
-                    cellYellow(scene.duration || "5 giây", true),
-                    cellBorder(scene.message || ""),
-                    cellBorder(scene.visual || ""),
-                    cellBorder(scene.textOverlay || ""),
-                    cellBorder(scene.vo || "")
-                ]);
-            });
-
-            rows.push([]);
-
-            // --- SECTION 5: QUY TẮC PHỐI HỢP VÀ TỪ CHỐI TASK (CỐ ĐỊNH 100% TỪ ẢNH 2 - TRẢI DÀI KHÔNG XUỐNG DÒNG) ---
-            rows.push([cellTitle("Quy tắc phối hợp và từ chối task")]);
-            rows.push([cellPlainNoWrap("1. Yêu Cầu Bắt Buộc đối với Kinh doanh:", true)]);
-            rows.push([cellPlainNoWrap("· Điền đầy đủ: Tất cả các mục đánh dấu (BẮT BUỘC) phải được điền chi tiết, không chung chung.")]);
-            rows.push([cellPlainNoWrap("· Kịch bản logic: Kịch bản thô (Mục IV) phải có cấu trúc HOOK-CONTENT-CTA rõ ràng và tuân thủ thời lượng mục tiêu.")]);
-            rows.push([cellPlainNoWrap("· Cung cấp Tài nguyên: Link Drive tài nguyên (Mục 16) phải được kiểm tra và đảm bảo hoạt động, chứa file chất lượng cao, mở quyền truy cập.")]);
-            rows.push([cellRedText("2. Quyền của Bộ phận Marketing (TỪ CHỐI TASK):", true)]);
-            rows.push([cellRedText("Bộ phận Marketing có quyền TỪ CHỐI tiếp nhận và thực hiện yêu cầu cho đến khi form được hoàn thiện chính xác, hoặc có quyền yêu cầu điều chỉnh nếu:")]);
-            rows.push([cellRedText("1. Thiếu Mục Bắt Buộc/Thông tin chung chung: Bất kỳ mục nào được đánh dấu (BẮT BUỘC) bị bỏ trống hoặc thông tin không cụ thể.")]);
-            rows.push([cellRedText("2. Kịch bản Thiếu Sức Hút (Chưa đạt chuẩn Marketing):")]);
-            rows.push([cellRedText("o HOOK yếu: Kịch bản thiếu yếu tố gây chú ý, không rõ ràng trong 6 giây đầu (Vi phạm tiêu chuẩn A-Attention).")]);
-            rows.push([cellRedText("o Key Message Mờ nhạt: Nội dung VO và Thông điệp Chính (Mục 14) thiếu lợi ích cụ thể hoặc không có bảo chứng để thuyết phục khách hàng.")]);
-            rows.push([cellRedText("3. Chất lượng Tài nguyên Không Đạt Chuẩn:")]);
-            rows.push([cellRedText("o Thiếu Tài nguyên (Mục 16): Link bị lỗi hoặc tài liệu không đủ.")]);
-            rows.push([cellRedText("o Tiêu chuẩn trang phục và hình ảnh của chuyên viên kinh doanh không gọn gàng và chuẩn chỉnh")]);
-            rows.push([cellRedText("o Chất lượng Hình ảnh/Video Thô kém: Hình ảnh hoặc video thô (RAW) do Kinh doanh cung cấp có độ phân giải quá thấp, mờ, rung lắc, âm thanh voice không đạt không thể chỉnh sửa, hoặc âm thanh môi trường quá nhiều")]);
-
-            // Create SheetJS Worksheet object
-            const worksheet = {};
-            rows.forEach((row, rIdx) => {
-                row.forEach((cell, cIdx) => {
-                    if (cell && cell.v !== undefined) {
-                        const cellRef = XLSX.utils.encode_cell({ r: rIdx, c: cIdx });
-                        worksheet[cellRef] = cell;
-                    }
-                });
-            });
-
-            const maxRow = rows.length;
-            worksheet['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: maxRow - 1, c: 5 } });
-
-            // Exact Column Widths
-            worksheet['!cols'] = [
-                { wch: 10 },  // STT / Cột A
-                { wch: 22 },  // Thời lượng / Trường Cột B
-                { wch: 45 },  // Thông điệp / Cột C
-                { wch: 55 },  // Visual / Gợi ý Cột D
-                { wch: 45 },  // Text Overlay Cột E
-                { wch: 60 }   // VO Cột F
-            ];
-
-            const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, "Form Kịch Bản Chi Tiết");
-
-            const today = new Date().toISOString().split('T')[0];
-            const filename = isHue ? `Form_Kich_Ban_Marketing_Hue_Heritage_${today}.xlsx` : `Form_Kich_Ban_Marketing_Peninsula_Private_${today}.xlsx`;
-
-            XLSX.writeFile(workbook, filename);
-        }
-
-        // HTML Sanitizer to prevent XSS attacks
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        // Render Storyboard Cards (Safe XSS rendering)
-        function renderStoryboard(scenes, modelUsed = 'Google Gemini 3.7 Flash (High Reasoning)') {
-            window.currentScenes = scenes;
-            const feed = document.getElementById('storyboardFeed');
-            feed.innerHTML = `
-                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 8px; padding: 8px 14px; margin-bottom: 16px;">
-                    <span style="font-size: 12px; color: var(--accent-gold); font-weight: 600;">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i> Kịch bản được xây dựng bởi: <strong style="color: #fff;">${escapeHtml(modelUsed)}</strong>
-                    </span>
-                    <span style="font-size: 11px; color: var(--text-muted);"><i class="fa-solid fa-shield-check" style="color:#4ade80;"></i> Đã bảo vệ an ninh & Chuẩn CĐT</span>
-                </div>
-            `;
-
-            scenes.forEach(scene => {
-                const card = document.createElement('div');
-                card.className = 'scene-card';
-                
-                let waveHtml = '';
-                for (let i = 0; i < 28; i++) {
-                    let h = Math.floor(Math.random() * 18) + 6;
-                    let delay = (Math.random() * 0.5).toFixed(2);
-                    waveHtml += `<div class="wave-bar" style="height: ${h}px; animation-delay: ${delay}s;"></div>`;
-                }
-
-                let bgStyle = 'linear-gradient(135deg, #181028 0%, #0d0914 100%)';
-
-                const safeVisual = escapeHtml(scene.visual);
-                const safeVo = escapeHtml(scene.vo);
-                const safeMessage = escapeHtml(scene.message);
-                const safeTextOverlay = escapeHtml(scene.textOverlay).replace(/\n/g, '<br>');
-
-                card.innerHTML = `
-                    <div class="scene-header">
-                        <div class="scene-badge-group">
-                            <span class="scene-number">CẢNH ${scene.stt}</span>
-                            <span class="scene-duration"><i class="fa-regular fa-clock"></i> ${escapeHtml(scene.duration || '0-3s')}</span>
-                        </div>
-                        <span class="scene-touchpoint"><i class="fa-solid fa-crown"></i> ${safeMessage}</span>
-                    </div>
-                    <div class="scene-body">
-                        <!-- Column 1: Visual Direction -->
-                        <div class="detail-block">
-                            <h5><i class="fa-solid fa-camera"></i> Hình ảnh / Ghi chú quay (Visual)</h5>
-                            <div class="detail-content" contenteditable="true">${safeVisual}</div>
-                        </div>
-
-                        <!-- Column 2: Text Overlay -->
-                        <div class="detail-block">
-                            <h5><i class="fa-solid fa-closed-captioning"></i> Chữ hiển thị (Text Overlay)</h5>
-                            <div class="text-overlay-content" contenteditable="true">${safeTextOverlay}</div>
-                        </div>
-
-                        <!-- Column 3: Voice-Over (VO) -->
-                        <div class="detail-block">
-                            <h5><i class="fa-solid fa-microphone"></i> Lời thoại Host (Voice-Over VO)</h5>
-                            <div class="vo-content">
-                                <div contenteditable="true" id="voText_${scene.stt}">${safeVo}</div>
-                                <div class="audio-waveform-sim" onclick="playVoice(this, document.getElementById('voText_${scene.stt}').innerText)">
-                                    <i class="fa-solid fa-play play-icon" style="color: var(--accent-gold); font-size: 11px; margin-right: 8px;"></i>
-                                    ${waveHtml}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                feed.appendChild(card);
-            });
-        }
-
-        // Handle file upload for reference script, excel, or video
-        function handleRefFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            
-            const name = file.name.toLowerCase();
-            const statusEl = document.getElementById('refFileStatus');
-            const fileNameEl = document.getElementById('refFileName');
-            const videoPreviewEl = document.getElementById('refVideoPreview');
-            const scriptTextEl = document.getElementById('refScriptText');
-
-            statusEl.style.display = 'flex';
-            fileNameEl.innerText = file.name + ' (' + (file.size > 1048576 ? (file.size/1048576).toFixed(1) + ' MB' : Math.round(file.size/1024) + ' KB') + ')';
-
-            // Case 1: Direct Video File (.mp4, .mov, .webm, .avi)
-            if (file.type.startsWith('video/') || name.endsWith('.mp4') || name.endsWith('.mov') || name.endsWith('.webm') || name.endsWith('.avi')) {
-                const videoUrl = URL.createObjectURL(file);
-                videoPreviewEl.src = videoUrl;
-                videoPreviewEl.style.display = 'block';
-                scriptTextEl.value = `[FILE VIDEO THAM KHẢO TẢI TỪ MÁY TÍNH: ${file.name}]`;
-                window.uploadedRefVideoName = file.name;
-                return;
-            }
-
-            // Case 2: Excel File (.xlsx, .xls, .csv)
-            if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.csv')) {
-                videoPreviewEl.style.display = 'none';
-                videoPreviewEl.src = '';
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    try {
-                        const data = new Uint8Array(e.target.result);
-                        const workbook = XLSX.read(data, { type: 'array' });
-                        let fullText = "";
-                        workbook.SheetNames.forEach(sheetName => {
-                            const sheet = workbook.Sheets[sheetName];
-                            const csv = XLSX.utils.sheet_to_csv(sheet);
-                            if (csv.trim()) {
-                                fullText += `--- SHEET: ${sheetName} ---\n` + csv + "\n\n";
-                            }
-                        });
-                        scriptTextEl.value = fullText.trim();
-                    } catch (err) {
-                        alert("Không thể đọc file Excel. Vui lòng kiểm tra lại định dạng!");
-                    }
-                };
-                reader.readAsArrayBuffer(file);
-                return;
-            }
-
-            // Case 3: Text / Markdown / JSON / Doc File
-            videoPreviewEl.style.display = 'none';
-            videoPreviewEl.src = '';
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                scriptTextEl.value = e.target.result;
-            };
-            reader.readAsText(file);
-        }
-
-        function clearRefFile() {
-            document.getElementById('refFileInput').value = '';
-            document.getElementById('refScriptText').value = '';
-            document.getElementById('refVideoPreview').style.display = 'none';
-            document.getElementById('refVideoPreview').src = '';
-            document.getElementById('refFileStatus').style.display = 'none';
-            window.uploadedRefVideoName = null;
-        }
-
-        // Call Gemini API
-        async function generateStoryboard() {
-            // Read user inputs or fallback to clean placeholder guidance text (gợi ý)
-            const targetInput = document.getElementById('targetAudience').value.trim();
-            const messageInput = document.getElementById('message').value.trim();
-            const hookInput = document.getElementById('hook').value.trim();
-
-            const target = targetInput || document.getElementById('targetAudience').placeholder.replace(/^Gợi ý:\s*/, '');
-            const message = messageInput || document.getElementById('message').placeholder.replace(/^Gợi ý:\s*/, '');
-            const hook = hookInput || document.getElementById('hook').placeholder.replace(/^Gợi ý:\s*/, '');
-
-            const apartment = document.getElementById('apartmentType').value;
-            const duration = document.getElementById('duration').value;
-
-            const refVideo = document.getElementById('refVideoUrl') ? document.getElementById('refVideoUrl').value.trim() : '';
-            const refScript = document.getElementById('refScriptText') ? document.getElementById('refScriptText').value.trim() : '';
-
-            let benchmarkInfo = "";
-            if (refVideo || refScript) {
-                benchmarkInfo = "\n\nMẪU THAM KHẢO HƯỚNG TỚI (BENCHMARK TARGET):\n";
-                if (refVideo) benchmarkInfo += `- Link Video Mẫu: ${refVideo}\n`;
-                if (refScript) benchmarkInfo += `- Kịch Bản Mẫu Tham Khảo:\n"""\n${refScript}\n"""\n`;
-                benchmarkInfo += "(Hãy học theo tông giọng, phong cách dẫn của Host và nhịp điệu Hook từ Mẫu Tham Khảo trên khi tạo kịch bản mới!).\n";
-            }
-
-            const statusIndicator = document.getElementById('statusIndicator');
-            const feed = document.getElementById('storyboardFeed');
-
-            statusIndicator.className = "status-badge loading";
-            statusIndicator.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Google Gemini 3.7 Flash đang suy luận sáng tạo...`;
-            
-            feed.innerHTML = `
-                <div class="skeleton-card" style="background:var(--bg-secondary); padding:20px; border-radius:12px;">
-                    <div style="height:20px; background:rgba(255,255,255,0.05); margin-bottom:10px;"></div>
-                    <div style="height:60px; background:rgba(255,255,255,0.05);"></div>
-                </div>
-            `;
-
-            try {
-                const res = await fetch('/api/generate', {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        target,
-                        apartment,
-                        message,
-                        hook,
-                        duration,
-                        refScript,
-                        refVideo
-                    })
-                });
-
-                if (!res.ok) {
-                    const errText = await res.text();
-                    throw new Error(`Lỗi từ server: HTTP ${res.status} — ${errText}`);
-                }
-
-                const data = await res.json();
-                const jsonRaw = data.result || (data.candidates && data.candidates[0] && data.candidates[0].content.parts[0].text);
-                const modelUsed = data.modelUsed || 'Google Gemini 3.7 Flash (High Reasoning)';
-                
-                const scenes = repairJson(jsonRaw);
-                renderStoryboard(scenes, modelUsed);
-
-                document.getElementById('campaignInfoText').innerHTML = `Chiến dịch Huế Heritage (${apartment}) | Động cơ: <strong style="color:var(--accent-gold);">${modelUsed}</strong>`;
-                statusIndicator.className = "status-badge";
-                statusIndicator.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#4ade80;"></i> ${modelUsed}`;
-
-            } catch (err) {
-                console.error(err);
-                statusIndicator.className = "status-badge loading";
-                statusIndicator.style.borderColor = "red";
-                statusIndicator.style.color = "red";
-                statusIndicator.innerHTML = `<i class="fa-solid fa-exclamation-triangle"></i> Gặp lỗi`;
-                
-                alert("Đã xảy ra lỗi trong quá trình xử lý:\n\n" + err.message);
-            }
-        }
-
-        // callGeminiAPI — Gọi qua Serverless proxy /api/generate (API Key ẩn trên server)
-        async function callGeminiAPI(systemPrompt, userMessage, model = 'gemini-3.6-flash') {
-            const res = await fetch('/api/generate', {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    systemInstruction: systemPrompt,
-                    userMessage: userMessage,
-                    model: model
-                })
-            });
-
-            if (!res.ok) {
-                const errText = await res.text();
-                throw new Error(`Lỗi từ server: HTTP ${res.status} — ${errText}`);
-            }
-
-            const data = await res.json();
-            if (!data.candidates || !data.candidates[0]) {
-                throw new Error("Server không trả về kết quả hợp lệ.");
-            }
-            const parts = data.candidates[0].content.parts;
-            for (let p = 0; p < parts.length; p++) {
-                if (parts[p].text && !parts[p].thought) return parts[p].text;
-            }
-            for (let q = parts.length - 1; q >= 0; q--) {
-                if (parts[q].text) return parts[q].text;
-            }
-            throw new Error("Không tìm thấy nội dung văn bản trong response.");
-        }
-
-        function repairJson(jsonRaw) {
-            let clean = jsonRaw.replace(/```json/gi, '').replace(/```/g, '').trim();
-            const firstBracket = clean.indexOf('[');
-            const lastBracket = clean.lastIndexOf(']');
-            if (firstBracket !== -1 && lastBracket !== -1) {
-                clean = clean.substring(firstBracket, lastBracket + 1);
-            }
-            return JSON.parse(clean);
-        }
-
-        // Auto load initial demo
-        window.addEventListener('DOMContentLoaded', () => {
-            loadSample('vinhquy');
-        });
     </script>
+    <script src="app.js?v=20261104"></script>
 </body>
 </html>
