@@ -8,7 +8,7 @@
     const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
     const mobileQuery = window.matchMedia('(max-width: 1023px)');
 
-    const state = { scenes: [], busy: false };
+    const state = { scenes: [], busy: false, lastFocused: null };
 
     // ------------------------------------------------------------------
     // Tiện ích
@@ -62,17 +62,38 @@
     // ------------------------------------------------------------------
     // Hiển thị kịch bản
     // ------------------------------------------------------------------
+    function formatDuration(sec) {
+        if (!sec) return '0s';
+        if (sec < 60) return sec + 's';
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return s ? m + 'p ' + String(s).padStart(2, '0') + 's' : m + 'p';
+    }
+
+    function updateStats() {
+        const words = state.scenes.reduce((sum, s) => {
+            const text = String(s.vo || '').trim();
+            return sum + (text ? text.split(/\s+/).length : 0);
+        }, 0);
+        const sec = words ? Math.max(1, Math.round(words / 2.35)) : 0;
+        const wc = $('#wordCount');
+        const ed = $('#estDuration');
+        if (wc) wc.textContent = String(words);
+        if (ed) ed.textContent = formatDuration(sec);
+    }
+
     function setHeader(title, meta) {
         $('#scriptTitle').textContent = title;
         $('#scriptMeta').textContent = meta || '';
     }
 
-    function editable(cls, idx, field, text) {
+    function editable(cls, idx, field, text, label) {
         const d = el('div', 'editable ' + cls, text);
         d.contentEditable = 'true';
         d.spellcheck = false;
         d.dataset.idx = idx;
         d.dataset.field = field;
+        if (label) d.setAttribute('aria-label', label);
         return d;
     }
 
@@ -80,6 +101,7 @@
         const wrap = el('div', 'block');
         const l = el('div', 'block-label');
         const i = el('i', icon);
+        i.setAttribute('aria-hidden', 'true');
         l.append(i, document.createTextNode(label));
         wrap.append(l, child);
         return wrap;
@@ -87,29 +109,51 @@
 
     function sceneCard(s, idx) {
         const card = el('article', 'scene');
+        const num = String(s.stt).padStart(2, '0');
 
         const head = el('header', 'scene-head');
-        head.append(el('div', 'scene-no', String(s.stt)));
+        head.append(el('div', 'scene-no', num));
         const info = el('div', 'scene-info');
-        info.append(editable('scene-stage', idx, 'message', s.message));
+        info.append(editable('scene-stage', idx, 'message', s.message, 'Tiêu đề phân cảnh ' + num));
+        const metaRow = el('div', 'scene-meta-row');
         const time = el('div', 'scene-time');
-        time.append(el('i', 'fa-regular fa-clock'), document.createTextNode(s.duration));
-        info.append(time);
+        const clock = el('i', 'fa-regular fa-clock');
+        clock.setAttribute('aria-hidden', 'true');
+        time.append(clock, document.createTextNode(s.duration));
+        metaRow.append(time);
+        info.append(metaRow);
         head.append(info);
 
         const colMain = el('div', 'scene-col');
         const play = el('button', 'play');
         play.type = 'button';
-        play.innerHTML = '<span class="ic"><i class="fa-solid fa-play"></i></span><span class="lbl">Nghe thử</span>';
+        play.setAttribute('aria-pressed', 'false');
+        play.innerHTML = '<span class="ic" aria-hidden="true"><i class="fa-solid fa-play"></i></span><span class="lbl">Nghe thử</span>';
         play.addEventListener('click', () => playVoice(play, state.scenes[idx].vo));
-        colMain.append(block('Lời thoại (VO)', 'fa-solid fa-microphone', editable('vo-text', idx, 'vo', s.vo)), play);
+
+        const copyVo = el('button', 'copy-vo');
+        copyVo.type = 'button';
+        copyVo.setAttribute('aria-label', 'Copy lời thoại cảnh ' + num);
+        const copyIcon = el('i', 'fa-regular fa-copy');
+        copyIcon.setAttribute('aria-hidden', 'true');
+        copyVo.append(copyIcon, document.createTextNode('Copy VO'));
+        copyVo.addEventListener('click', async () => {
+            const vo = String(state.scenes[idx].vo || '').trim();
+            if (!vo) { toast('Cảnh này chưa có lời thoại', 'error'); return; }
+            const ok = await copyText(vo);
+            toast(ok ? 'Đã copy lời thoại cảnh ' + num : 'Không copy được lời thoại', ok ? '' : 'error');
+        });
+
+        const controls = el('div', 'scene-controls');
+        controls.append(play, copyVo);
+        colMain.append(block('Lời thoại (VO)', 'fa-solid fa-microphone', editable('vo-text', idx, 'vo', s.vo, 'Lời thoại cảnh ' + num)), controls);
 
         const colSide = el('div', 'scene-col');
         const overlay = el('div', 'overlay-box');
-        overlay.append(editable('overlay-text', idx, 'textOverlay', s.textOverlay));
+        overlay.append(editable('overlay-text', idx, 'textOverlay', s.textOverlay, 'Chữ trên màn hình cảnh ' + num));
         colSide.append(
             block('Chữ trên màn hình', 'fa-solid fa-closed-captioning', overlay),
-            block('Hình ảnh / ghi chú quay', 'fa-solid fa-camera', editable('visual-text', idx, 'visual', s.visual))
+            block('Hình ảnh / ghi chú quay', 'fa-solid fa-camera', editable('visual-text', idx, 'visual', s.visual, 'Hình ảnh / ghi chú quay cảnh ' + num))
         );
 
         const body = el('div', 'scene-body');
@@ -131,6 +175,7 @@
         const feed = $('#feed');
         feed.replaceChildren(...state.scenes.map(sceneCard));
         $$('.scene-count').forEach(c => { c.textContent = state.scenes.length; });
+        updateStats();
     }
 
     function showSkeleton() {
@@ -140,7 +185,9 @@
     function showError(message, retry) {
         const n = el('div', 'notice');
         n.setAttribute('role', 'alert');
-        n.append(el('i', 'fa-solid fa-triangle-exclamation'), el('div', null, message));
+        const ic = el('i', 'fa-solid fa-triangle-exclamation');
+        ic.setAttribute('aria-hidden', 'true');
+        n.append(ic, el('div', null, message));
         if (retry) {
             const b = el('button', null, 'Thử lại');
             b.type = 'button';
@@ -157,7 +204,10 @@
             const t = e.target.closest('.editable');
             if (!t) return;
             const scene = state.scenes[Number(t.dataset.idx)];
-            if (scene) scene[t.dataset.field] = t.innerText.replace(/\n$/, '');
+            if (scene) {
+                scene[t.dataset.field] = t.innerText.replace(/\n$/, '');
+                if (t.dataset.field === 'vo') updateStats();
+            }
         });
         feed.addEventListener('paste', e => {
             if (!e.target.closest('.editable')) return;
@@ -176,7 +226,11 @@
             const b = el('button', 'sample');
             b.type = 'button';
             b.dataset.sample = s.id;
-            b.append(el('i', 'fa-solid ' + s.icon), el('span', null, s.label), el('i', 'fa-solid fa-chevron-right'));
+            const i1 = el('i', 'fa-solid ' + s.icon);
+            const i2 = el('i', 'fa-solid fa-chevron-right');
+            i1.setAttribute('aria-hidden', 'true');
+            i2.setAttribute('aria-hidden', 'true');
+            b.append(i1, el('span', null, s.label), i2);
             return b;
         }));
     }
@@ -202,8 +256,8 @@
         $$('[data-action="generate"]').forEach(b => {
             b.disabled = busy;
             b.innerHTML = busy
-                ? '<i class="fa-solid fa-spinner spin"></i> Đang viết kịch bản…'
-                : '<i class="fa-solid fa-wand-magic-sparkles"></i> Tạo kịch bản';
+                ? '<i class="fa-solid fa-spinner spin" aria-hidden="true"></i> Đang viết kịch bản…'
+                : '<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Tạo kịch bản';
         });
     }
 
@@ -264,29 +318,76 @@
     // ------------------------------------------------------------------
     // Nghe thử lời thoại
     // ------------------------------------------------------------------
-    function setPlayButton(btn, playing) {
+    function setPlayButton(btn, playing, loading) {
         btn.classList.toggle('is-playing', playing);
-        btn.querySelector('.ic i').className = playing ? 'fa-solid fa-stop' : 'fa-solid fa-play';
-        btn.querySelector('.lbl').textContent = playing ? 'Dừng' : 'Nghe thử';
+        btn.setAttribute('aria-pressed', String(playing));
+        const icon = btn.querySelector('.ic i');
+        const lbl = btn.querySelector('.lbl');
+        if (loading) {
+            icon.className = 'fa-solid fa-spinner spin';
+            lbl.textContent = 'Đang tạo giọng…';
+            return;
+        }
+        icon.className = playing ? 'fa-solid fa-stop' : 'fa-solid fa-play';
+        lbl.textContent = playing ? 'Dừng' : 'Nghe thử';
     }
 
     function stopAllVoices() {
         $$('.play.is-playing').forEach(b => {
-            if (b._audio) { b._audio.pause(); b._audio = null; }
-            setPlayButton(b, false);
+            if (b._audio) {
+                b._audio.onended = null;
+                b._audio.onerror = null;
+                b._audio.onplaying = null;
+                b._audio.pause();
+                b._audio = null;
+            }
+            setPlayButton(b, false, false);
         });
         if (window.speechSynthesis) window.speechSynthesis.cancel();
     }
 
     function speakNative(text, btn) {
-        if (!window.speechSynthesis) { setPlayButton(btn, false); return; }
+        if (!window.speechSynthesis) { setPlayButton(btn, false, false); return; }
+        const voices = window.speechSynthesis.getVoices();
+        const vi = voices.find(v => v.lang.toLowerCase().replace('_', '-').startsWith('vi'));
+        if (!vi && voices.length) {
+            toast('Localhost không chạy /api/tts và máy chưa có giọng Việt. Giọng AI tiếng Việt sẽ hoạt động khi deploy lên Vercel.');
+        }
+        setPlayButton(btn, true, false);
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'vi-VN';
-        u.rate = 0.92;
-        const vi = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().replace('_', '-').startsWith('vi'));
+        u.rate = 1.12;
         if (vi) u.voice = vi;
-        u.onend = u.onerror = () => setPlayButton(btn, false);
+        u.onend = u.onerror = () => setPlayButton(btn, false, false);
         window.speechSynthesis.speak(u);
+    }
+
+    function splitVoiceChunks(text, maxLen = 750) {
+        if (text.length <= maxLen) return [text];
+        const chunks = [];
+        let buf = '';
+        const parts = text.match(/[^.!?]+[.!?]*/g) || [text];
+        for (const raw of parts) {
+            const s = raw.trim();
+            if (!s) continue;
+            if ((buf + ' ' + s).trim().length <= maxLen) {
+                buf = (buf ? buf + ' ' : '') + s;
+            } else {
+                if (buf) { chunks.push(buf); buf = ''; }
+                if (s.length <= maxLen) {
+                    buf = s;
+                } else {
+                    for (const p of s.split(',')) {
+                        const sub = p.trim();
+                        if (!sub) continue;
+                        if (sub.length <= maxLen) chunks.push(sub);
+                        else chunks.push(sub.slice(0, maxLen));
+                    }
+                }
+            }
+        }
+        if (buf) chunks.push(buf);
+        return chunks.length ? chunks : [text.slice(0, maxLen)];
     }
 
     function playVoice(btn, text) {
@@ -295,26 +396,35 @@
 
         const clean = String(text || '').trim();
         if (!clean) return;
-        const chunks = [];
-        (clean.match(/[^.!?]+[.!?]*/g) || [clean]).forEach(s => {
-            const str = s.trim();
-            if (!str) return;
-            if (str.length > 150) str.split(',').forEach(p => { if (p.trim()) chunks.push(p.trim()); });
-            else chunks.push(str);
-        });
+        const chunks = splitVoiceChunks(clean, 750);
 
-        setPlayButton(btn, true);
+        setPlayButton(btn, true, true);
         let i = 0;
         const next = () => {
             if (i >= chunks.length || !btn.classList.contains('is-playing')) {
                 btn._audio = null;
-                setPlayButton(btn, false);
+                setPlayButton(btn, false, false);
                 return;
             }
             const audio = new Audio('/api/tts?text=' + encodeURIComponent(chunks[i]));
+            audio.defaultPlaybackRate = 1.15;
+            audio.playbackRate = 1.15;
+            if ('preservesPitch' in audio) audio.preservesPitch = true;
             btn._audio = audio;
+
+            let fellBack = false;
+            const fallback = () => {
+                if (fellBack || !btn.classList.contains('is-playing')) return;
+                fellBack = true;
+                btn._audio = null;
+                speakNative(chunks.slice(i).join(' '), btn);
+            };
+            audio.onplaying = () => setPlayButton(btn, true, false);
             audio.onended = () => { i++; next(); };
-            audio.play().catch(() => { btn._audio = null; speakNative(chunks.slice(i).join(' '), btn); });
+            audio.onerror = fallback;
+            audio.play().then(() => {
+                audio.playbackRate = 1.15;
+            }).catch(fallback);
         };
         next();
     }
@@ -574,8 +684,23 @@
         toast(ok ? 'Đã copy link. Dán vào Safari/Chrome để mở.' : 'Không copy được link', ok ? '' : 'error');
     }
 
-    function openInAppSheet() { $('#inAppSheet').hidden = false; }
-    function closeInAppSheet() { $('#inAppSheet').hidden = true; }
+    function openInAppSheet() {
+        const sheet = $('#inAppSheet');
+        state.lastFocused = document.activeElement;
+        sheet.hidden = false;
+        const first = $('.sheet-close', sheet) || $('button, [href]', sheet);
+        if (first) first.focus();
+    }
+
+    function closeInAppSheet() {
+        const sheet = $('#inAppSheet');
+        if (sheet.hidden) return;
+        sheet.hidden = true;
+        if (state.lastFocused && document.contains(state.lastFocused)) {
+            state.lastFocused.focus();
+        }
+        state.lastFocused = null;
+    }
 
     // ------------------------------------------------------------------
     // Khởi động
@@ -609,7 +734,24 @@
             }
         });
         $('#inAppSheet').addEventListener('click', e => { if (e.target.id === 'inAppSheet') closeInAppSheet(); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInAppSheet(); });
+        document.addEventListener('keydown', e => {
+            const sheet = $('#inAppSheet');
+            if (sheet.hidden) return;
+            if (e.key === 'Escape') { closeInAppSheet(); return; }
+            if (e.key === 'Tab') {
+                const focusable = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', sheet).filter(el => !el.disabled);
+                if (!focusable.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
         $('#refFileInput').addEventListener('change', handleRefFile);
         $$('textarea.input').forEach(t => t.addEventListener('input', () => autoGrow(t)));
 

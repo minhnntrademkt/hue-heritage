@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <meta name="theme-color" content="#0E0B14">
+    <meta name="theme-color" content="#0B0811">
     <title>Huế Heritage – AI Storyboard & Marketing Dashboard v10.0</title>
     <meta name="title" content="Huế Heritage – AI Storyboard & Marketing Dashboard v10.0">
     <meta name="description" content="Hệ thống khởi tạo kịch bản phân cảnh video marketing ngắn AI chuẩn 4 giai đoạn cho dự án Huế Heritage kề bên Sông Hương.">
@@ -26,23 +26,29 @@
     <meta name="twitter:image" content="https://hue-heritage.vercel.app/og-image-v2.png?v=10.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="app.css?v=20261104">
+    <link rel="stylesheet" href="app.css?v=20261205_0748">
     <style>
         :root {
+            color-scheme: dark;
             --font-display: 'Playfair Display', Georgia, serif;
-            --bg: #0E0B14;
-            --surface: #16121F;
-            --surface-2: #1F1A2C;
-            --surface-soft: #141019;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --bg: #0B0811;
+            --surface: #14101D;
+            --surface-2: #1D1729;
+            --surface-elevated: #262036;
+            --surface-soft: #110D18;
             --border: rgba(255, 255, 255, 0.08);
-            --text: #E4DFEB;
+            --border-strong: rgba(212, 175, 55, 0.36);
+            --text: #E6E1EE;
             --text-strong: #FFFFFF;
-            --text-soft: #C2BACD;
-            --muted: #9A93A8;
+            --text-soft: #C7C0D4;
+            --muted: #A69EB5;
             --accent: #D4AF37;
+            --accent-hover: #E5C55C;
             --accent-soft: rgba(212, 175, 55, 0.14);
+            --accent-glow: rgba(212, 175, 55, 0.22);
             --accent-ink: #1A1405;
         }
     </style>
@@ -53,14 +59,14 @@
     <!-- Thanh trên cùng (chỉ hiện trên điện thoại) -->
     <header class="topbar">
         <div class="brand">
-            <div class="brand-icon"><i class="fa-solid fa-crown"></i></div>
+            <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
             <div>
                 <div class="brand-name">Huế <span>Heritage</span></div>
             </div>
         </div>
         <nav class="tabs" role="tablist" aria-label="Chuyển màn hình">
-            <button class="tab" type="button" role="tab" data-tab="brief" aria-selected="true"><i class="fa-solid fa-pen-to-square"></i> Brief</button>
-            <button class="tab" type="button" role="tab" data-tab="script" aria-selected="false"><i class="fa-solid fa-film"></i> Kịch bản <span class="count scene-count">0</span></button>
+            <button class="tab" type="button" role="tab" data-tab="brief" aria-selected="true"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Brief</button>
+            <button class="tab" type="button" role="tab" data-tab="script" aria-selected="false"><i class="fa-solid fa-film" aria-hidden="true"></i> Kịch bản <span class="count scene-count">0</span></button>
         </nav>
     </header>
 
@@ -69,7 +75,7 @@
         <!-- BRIEF -->
         <aside class="panel-brief" aria-label="Brief chiến dịch">
             <div class="brand">
-                <div class="brand-icon"><i class="fa-solid fa-crown"></i></div>
+                <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
                 <div>
                     <div class="brand-name">Huế <span>Heritage</span></div>
                     <div class="brand-sub">Storyboard video marketing</div>
@@ -113,23 +119,23 @@
                 </div>
 
                 <details class="ref">
-                    <summary><i class="fa-solid fa-photo-film"></i> Mẫu tham khảo <span class="opt">(tuỳ chọn)</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <summary><i class="fa-solid fa-photo-film" aria-hidden="true"></i> Mẫu tham khảo <span class="opt">(tuỳ chọn)</span><i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i></summary>
                     <div class="ref-body">
                         <input type="url" id="refVideoUrl" class="input" placeholder="Link video TikTok / Reels mẫu" inputmode="url">
                         <textarea id="refScriptText" class="input" rows="3" placeholder="Dán kịch bản mẫu hoặc ghi chú tham khảo"></textarea>
-                        <button type="button" class="link-btn" data-action="upload"><i class="fa-solid fa-upload"></i> Nạp file (Excel, CSV, TXT, video)</button>
+                        <button type="button" class="link-btn" data-action="upload"><i class="fa-solid fa-upload" aria-hidden="true"></i> Nạp file (Excel, CSV, TXT, video)</button>
                         <input type="file" id="refFileInput" accept=".txt,.md,.json,.csv,.xls,.xlsx,.mp4,.mov,.webm" hidden>
                         <video id="refVideoPreview" class="ref-video" controls playsinline hidden></video>
                         <div id="refFileStatus" class="file-status" hidden>
-                            <i class="fa-solid fa-file-circle-check"></i>
+                            <i class="fa-solid fa-file-circle-check" aria-hidden="true"></i>
                             <span id="refFileName"></span>
-                            <button type="button" data-action="clear-ref" aria-label="Bỏ file"><i class="fa-solid fa-xmark"></i></button>
+                            <button type="button" data-action="clear-ref" aria-label="Bỏ file"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                         </div>
                     </div>
                 </details>
             </section>
 
-            <button type="button" class="btn btn-primary btn-block generate-desktop" data-action="generate"><i class="fa-solid fa-wand-magic-sparkles"></i> Tạo kịch bản</button>
+            <button type="button" class="btn btn-primary btn-block generate-desktop" data-action="generate"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Tạo kịch bản</button>
 
             <section>
                 <h2 class="section-title">Kịch bản mẫu</h2>
@@ -139,32 +145,40 @@
 
         <!-- KỊCH BẢN -->
         <main class="panel-script" aria-live="polite">
-            <div class="script-head">
-                <div>
-                    <h1 class="script-title" id="scriptTitle">Kịch bản</h1>
-                    <p class="script-meta" id="scriptMeta"></p>
+            <header class="script-hero">
+                <div class="script-head">
+                    <div class="script-head-main">
+                        <div class="hero-kicker"><span class="kicker-dot" aria-hidden="true"></span>AI Storyboard Studio · Sông Hương, Cố Đô Huế</div>
+                        <h1 class="script-title" id="scriptTitle">Kịch bản</h1>
+                        <p class="script-meta" id="scriptMeta"></p>
+                    </div>
+                    <div class="script-actions">
+                        <button type="button" class="btn btn-ghost" data-action="copy" title="Copy bảng để dán vào Google Sheets"><i class="fa-solid fa-table" aria-hidden="true"></i> Copy cho Google Sheets</button>
+                        <button type="button" class="btn btn-primary" data-action="export"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Xuất Excel</button>
+                    </div>
                 </div>
-                <div class="script-actions">
-                    <button type="button" class="btn btn-ghost" data-action="copy" title="Copy bảng để dán vào Google Sheets"><i class="fa-solid fa-table"></i> Copy cho Google Sheets</button>
-                    <button type="button" class="btn btn-primary" data-action="export"><i class="fa-solid fa-file-arrow-down"></i> Xuất Excel</button>
+                <div class="script-stats" id="scriptStats" aria-label="Thống kê kịch bản">
+                    <span class="stat-pill"><i class="fa-solid fa-film" aria-hidden="true"></i> <strong class="scene-count">0</strong> cảnh</span>
+                    <span class="stat-pill"><i class="fa-solid fa-align-left" aria-hidden="true"></i> <strong id="wordCount">0</strong> từ VO</span>
+                    <span class="stat-pill"><i class="fa-regular fa-clock" aria-hidden="true"></i> Ước tính <strong id="estDuration">0s</strong> đọc</span>
                 </div>
-            </div>
-            <p class="script-hint"><i class="fa-solid fa-pen"></i> Bấm vào chữ để sửa. Nội dung đã sửa sẽ được đưa vào file xuất.</p>
+            </header>
+            <p class="script-hint"><i class="fa-solid fa-pen" aria-hidden="true"></i> Bấm vào chữ để sửa trực tiếp. Nội dung đã sửa sẽ được cập nhật ngay vào file xuất.</p>
             <section class="feed" id="feed"></section>
         </main>
     </div>
 
     <!-- Thanh thao tác dưới cùng (chỉ hiện trên điện thoại) -->
     <div class="actionbar">
-        <button type="button" class="btn btn-primary" data-for="brief" data-action="generate"><i class="fa-solid fa-wand-magic-sparkles"></i> Tạo kịch bản</button>
-        <button type="button" class="btn btn-ghost" data-for="script" data-action="copy"><i class="fa-solid fa-table"></i> Copy Sheets</button>
-        <button type="button" class="btn btn-primary" data-for="script" data-action="export"><i class="fa-solid fa-file-arrow-down"></i> Xuất Excel</button>
+        <button type="button" class="btn btn-primary" data-for="brief" data-action="generate"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Tạo kịch bản</button>
+        <button type="button" class="btn btn-ghost" data-for="script" data-action="copy"><i class="fa-solid fa-table" aria-hidden="true"></i> Copy Sheets</button>
+        <button type="button" class="btn btn-primary" data-for="script" data-action="export"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Xuất Excel</button>
     </div>
 
     <!-- Hướng dẫn khi mở trong Zalo / Facebook / Messenger -->
     <div class="sheet-backdrop" id="inAppSheet" hidden>
         <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="inAppTitle">
-            <button type="button" class="sheet-close" data-action="close-sheet" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="sheet-close" data-action="close-sheet" aria-label="Đóng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             <h3 id="inAppTitle">Ứng dụng này không cho tải file</h3>
             <p>Trình duyệt bên trong Zalo, Facebook hay Messenger chặn việc tải file. Bạn chọn một trong hai cách:</p>
             <ol>
@@ -172,8 +186,8 @@
                 <li><strong>Mở bằng Safari / Chrome:</strong> bấm ••• ở góc màn hình, chọn “Mở bằng trình duyệt”, rồi bấm Xuất Excel lại.</li>
             </ol>
             <div class="sheet-actions">
-                <button type="button" class="btn btn-primary" data-action="copy"><i class="fa-solid fa-table"></i> Copy cho Google Sheets</button>
-                <button type="button" class="btn btn-ghost" data-action="copy-link"><i class="fa-solid fa-link"></i> Copy link trang</button>
+                <button type="button" class="btn btn-primary" data-action="copy"><i class="fa-solid fa-table" aria-hidden="true"></i> Copy cho Google Sheets</button>
+                <button type="button" class="btn btn-ghost" data-action="copy-link"><i class="fa-solid fa-link" aria-hidden="true"></i> Copy link trang</button>
             </div>
         </div>
     </div>
@@ -295,6 +309,6 @@
         }
         };
     </script>
-    <script src="app.js?v=20261104"></script>
+    <script src="app.js?v=20261205_0748"></script>
 </body>
 </html>
